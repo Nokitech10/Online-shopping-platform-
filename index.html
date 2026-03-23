@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="shop-title">NS.Shoppin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="logo-wrap">
+        <img id="shop-logo" src="" alt="Shop Logo" />
+        <div class="logo" id="logo">NS.Shoppin</div>
+      </div>
+    </div>
+    <div class="header-bottom">
+      <nav class="menu">
+        <button id="menu-toggle" class="menu-toggle">Categories ▾</button>
+        <ul id="category-list" class="category-list"></ul>
+      </nav>
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search by name, size, type, color, price..." />
+        <button id="search-btn">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="subtitle">All products (random order). Use search or category to filter.</section>
+    <div id="products-grid" class="products-grid"></div>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="close-login">&times;</span>
+      <h2>Admin Login</h2>
+      <form id="admin-login-form">
+        <input type="text" id="admin-username" placeholder="Username" required />
+        <input type="password" id="admin-password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+    <header class="admin-header">
+      <h1>Admin Dashboard</h1>
+      <button id="logout-btn">Logout</button>
+    </header>
+    <nav class="admin-nav">
+      <button class="admin-tab active" data-tab="categories">Categories</button>
+      <button class="admin-tab" data-tab="products">Products</button>
+      <button class="admin-tab" data-tab="orders">Orders</button>
+      <button class="admin-tab" data-tab="admins">Admins</button>
+      <button class="admin-tab" data-tab="settings">Settings</button>
+    </nav>
+    <div class="admin-content">
+      <div id="categories-tab" class="tab-content active">
+        <h2>Manage Categories</h2>
+        <form id="add-category-form">
+          <input type="text" id="new-category" placeholder="New Category Name" required />
+          <button type="submit">Add Category</button>
+        </form>
+        <ul id="categories-list"></ul>
+      </div>
+      <div id="products-tab" class="tab-content">
+        <h2>Manage Products</h2>
+        <select id="product-category-select"></select>
+        <form id="add-product-form">
+          <input type="text" id="product-name" placeholder="Product Name" required />
+          <input type="text" id="product-size" placeholder="Size" />
+          <input type="text" id="product-type" placeholder="Type" />
+          <input type="text" id="product-color" placeholder="Color" />
+          <input type="number" id="product-price" placeholder="Price" step="0.01" />
+          <input type="file" id="product-image" accept="image/*" />
+          <button type="submit">Add Product</button>
+        </form>
+        <div id="products-list"></div>
+      </div>
+      <div id="orders-tab" class="tab-content">
+        <h2>Orders</h2>
+        <div id="orders-list"></div>
+      </div>
+      <div id="admins-tab" class="tab-content">
+        <h2>Manage Admins</h2>
+        <form id="add-admin-form">
+          <input type="text" id="new-admin-username" placeholder="Username" required />
+          <input type="password" id="new-admin-password" placeholder="Password" required />
+          <button type="submit">Add Admin</button>
+        </form>
+        <ul id="admins-list"></ul>
+      </div>
+      <div id="settings-tab" class="tab-content">
+        <h2>Settings</h2>
+        <form id="change-credentials-form">
+          <input type="password" id="current-password" placeholder="Current Password" required />
+          <input type="password" id="new-password" placeholder="New Password" required />
+          <button type="submit">Change Password</button>
+        </form>
+        <form id="change-shop-name-form">
+          <input type="text" id="new-shop-name" placeholder="New Shop Name" required />
+          <button type="submit">Change Shop Name</button>
+        </form>
+        <form id="change-shop-logo-form">
+          <input type="file" id="new-shop-logo" accept="image/*" />
+          <button type="submit">Update Shop Logo</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Order Modal -->
+  <div id="order-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="close-order">&times;</span>
+      <h2>Order Details</h2>
+      <form id="order-form">
+        <input type="text" id="customer-name" placeholder="Your Name" required />
+        <input type="email" id="customer-email" placeholder="Email" required />
+        <input type="tel" id="customer-contact" placeholder="Contact" required />
+        <textarea id="customer-address" placeholder="Address" required></textarea>
+        <div id="order-summary"></div>
+        <button type="button" id="order-done">Done</button>
+      </form>
+      <div id="confirm-section" style="display: none;">
+        <h3>Confirm Order</h3>
+        <div id="final-summary"></div>
+        <button id="confirm-order" class="confirm-btn">Confirm</button>
+        <button id="decline-order" class="decline-btn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
